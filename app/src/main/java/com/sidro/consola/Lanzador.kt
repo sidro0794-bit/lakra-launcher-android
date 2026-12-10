@@ -12,42 +12,45 @@ class Emu(
     val pkg: String,
     val nombre: String,
     val sistemas: Set<String>,
-    val modo: String,          // view | boot | dolphin | drastic | retro
+    val modo: String,          // view | boot | dolphin | drastic | xenolith
     val clase: String? = null,
 )
 
 object Catalogo {
 
-    private val nucleos = mapOf(
-        "nes" to "fceumm", "snes" to "snes9x", "n64" to "mupen64plus_next_gles3", "gb" to "gambatte",
-        "gbc" to "gambatte", "gba" to "mgba", "nds" to "melonds", "md" to "genesis_plus_gx",
-        "sms" to "genesis_plus_gx", "gg" to "genesis_plus_gx", "scd" to "genesis_plus_gx",
-        "saturn" to "yabasanshiro", "ps1" to "pcsx_rearmed", "psp" to "ppsspp", "dc" to "flycast",
-        "pce" to "mednafen_pce_fast", "a2600" to "stella2014", "arcade" to "fbneo",
-        "32x" to "picodrive", "a7800" to "prosystem", "lynx" to "handy", "ngp" to "mednafen_ngp", "ws" to "mednafen_wswan", "vb" to "mednafen_vb",
-    )
-
-    fun nucleo(sistema: String) = nucleos[sistema]
-
     /** Emulador recomendado para una consola: paquete (si está en Google Play) y su página oficial */
     class Sugerido(val nombre: String, val pkg: String?, val web: String)
 
-    private val retroarch = Sugerido("RetroArch", "com.retroarch", "https://www.retroarch.com/?page=platforms")
+    private fun play(nombre: String, pkg: String, web: String) = Sugerido(nombre, pkg, web)
+    private fun buscar(consola: String) = Sugerido("un emulador de $consola", null, "https://www.google.com/search?q=emulador+$consola+android")
     private val sugeridos = mapOf(
-        "ps2" to Sugerido("Play!", "com.virtualapplications.play", "https://purei.org"),
-        "psp" to Sugerido("PPSSPP", "org.ppsspp.ppsspp", "https://www.ppsspp.org/download/"),
+        "ps2" to play("Play!", "com.virtualapplications.play", "https://purei.org"),
+        "psp" to play("PPSSPP", "org.ppsspp.ppsspp", "https://www.ppsspp.org/download/"),
         "ps1" to Sugerido("DuckStation", null, "https://www.duckstation.org/"),
         "gc" to Sugerido("Dolphin", null, "https://dolphin-emu.org/download/"),
         "wii" to Sugerido("Dolphin", null, "https://dolphin-emu.org/download/"),
-        "nds" to Sugerido("melonDS", "me.magnum.melonds", "https://melonds.kuribo64.net/"),
+        "nds" to play("melonDS", "me.magnum.melonds", "https://melonds.kuribo64.net/"),
         "3ds" to Sugerido("Lime3DS", null, "https://github.com/Lime3DS/lime3ds-archive/releases"),
         "switch" to Sugerido("Eden", null, "https://eden-emu.dev/"),
         "x360" to Sugerido("Xenolith", null, "https://www.google.com/search?q=Xenolith+Xbox+360+emulator+android"),
-        "dc" to Sugerido("Flycast", "com.flycast.emulator", "https://flycast.github.io/"),
+        "dc" to play("Flycast", "com.flycast.emulator", "https://flycast.github.io/"),
+        "nes" to play("NES.emu", "com.explusalpha.NesEmu", "https://play.google.com/store/apps/details?id=com.explusalpha.NesEmu"),
+        "snes" to play("Snes9x EX+", "com.explusalpha.Snes9xPlus", "https://play.google.com/store/apps/details?id=com.explusalpha.Snes9xPlus"),
+        "n64" to play("Mupen64Plus FZ", "org.mupen64plusae.v3.fzurita", "https://play.google.com/store/apps/details?id=org.mupen64plusae.v3.fzurita"),
+        "gb" to play("GBC.emu", "com.explusalpha.GbcEmu", "https://play.google.com/store/apps/details?id=com.explusalpha.GbcEmu"),
+        "gbc" to play("GBC.emu", "com.explusalpha.GbcEmu", "https://play.google.com/store/apps/details?id=com.explusalpha.GbcEmu"),
+        "gba" to play("Pizza Boy GBA", "it.dbtecno.pizzaboygba", "https://play.google.com/store/apps/details?id=it.dbtecno.pizzaboygba"),
+        "md" to play("MD.emu", "com.explusalpha.MdEmu", "https://play.google.com/store/apps/details?id=com.explusalpha.MdEmu"),
+        "sms" to play("MD.emu", "com.explusalpha.MdEmu", "https://play.google.com/store/apps/details?id=com.explusalpha.MdEmu"),
+        "gg" to play("MD.emu", "com.explusalpha.MdEmu", "https://play.google.com/store/apps/details?id=com.explusalpha.MdEmu"),
+        "scd" to play("MD.emu", "com.explusalpha.MdEmu", "https://play.google.com/store/apps/details?id=com.explusalpha.MdEmu"),
+        "saturn" to play("Yaba Sanshiro 2", "com.devmiyax.yabasanshioro2", "https://play.google.com/store/apps/details?id=com.devmiyax.yabasanshioro2"),
+        "pce" to play("PCE.emu", "com.explusalpha.PceEmu", "https://play.google.com/store/apps/details?id=com.explusalpha.PceEmu"),
+        "a2600" to play("2600.emu", "com.explusalpha.A2600Emu", "https://play.google.com/store/apps/details?id=com.explusalpha.A2600Emu"),
+        "arcade" to play("MAME4droid", "com.seleuco.mame4droid", "https://play.google.com/store/apps/details?id=com.seleuco.mame4droid"),
     )
 
-    /** RetroArch es el principal si tiene núcleo para esa consola; si no, el emulador específico */
-    fun sugerido(sistema: String): Sugerido = if (nucleos.containsKey(sistema)) retroarch else sugeridos[sistema] ?: retroarch
+    fun sugerido(sistema: String): Sugerido = sugeridos[sistema] ?: buscar(Sistemas.porId[sistema]?.nombre ?: sistema)
 
     /** Abre la página del emulador: Google Play si está allí y, si no, su web oficial */
     fun abrirPagina(ctx: Context, s: Sugerido) {
@@ -85,10 +88,13 @@ object Catalogo {
         Emu("com.explusalpha.Snes9xPlus", "Snes9x EX+", setOf("snes"), "view"),
         Emu("com.explusalpha.NesEmu", "NES.emu", setOf("nes"), "view"),
         Emu("com.explusalpha.MdEmu", "MD.emu", setOf("md", "sms", "gg", "scd"), "view"),
+        Emu("com.explusalpha.GbcEmu", "GBC.emu", setOf("gb", "gbc"), "view"),
+        Emu("it.dbtecno.pizzaboygba", "Pizza Boy GBA", setOf("gba"), "view"),
+        Emu("com.devmiyax.yabasanshioro2", "Yaba Sanshiro 2", setOf("saturn"), "view"),
+        Emu("com.explusalpha.PceEmu", "PCE.emu", setOf("pce"), "view"),
+        Emu("com.explusalpha.A2600Emu", "2600.emu", setOf("a2600"), "view"),
+        Emu("com.seleuco.mame4droid", "MAME4droid", setOf("arcade"), "view"),
         Emu("dev.dfd.xenolith", "Xenolith", setOf("x360"), "xenolith", "xendroid.compose.EmulatorHostActivity"),
-        Emu("com.retroarch", "RetroArch", nucleos.keys, "retro"),
-        Emu("com.retroarch.aarch64", "RetroArch", nucleos.keys, "retro"),
-        Emu("com.retroarch.ra32", "RetroArch", nucleos.keys, "retro"),
     )
 
     private val paquetes = emus.map { it.pkg }.toSet() + setOf(
@@ -100,7 +106,7 @@ object Catalogo {
     )
 
     fun esEmulador(pkg: String, titulo: String): Boolean =
-        pkg in paquetes || titulo.lowercase().let { it.contains("emulator") || it.contains("retroarch") }
+        pkg in paquetes || titulo.lowercase().let { it.contains("emulator") }
 
     fun instalado(ctx: Context, pkg: String): Boolean = try {
         ctx.packageManager.getPackageInfo(pkg, 0); true
@@ -179,15 +185,6 @@ object Lanzador {
             "xenolith" -> Intent("xendroid.intent.action.xendroid").setComponent(ComponentName(emu.pkg, emu.clase!!))
                 .putExtra("game_uri", Uri.fromFile(File(ruta)).toString()).putExtra("game_name", titulo)
             "drastic" -> Intent().setComponent(ComponentName(emu.pkg, emu.clase!!)).putExtra("GAMEPATH", ruta)
-            "retro" -> {
-                val nucleo = Catalogo.nucleo(sis.id) ?: return null
-                Intent().setComponent(ComponentName(emu.pkg, "com.retroarch.browser.retroactivity.RetroActivityFuture"))
-                    .putExtra("ROM", ruta)
-                    .putExtra("LIBRETRO", "/data/data/${emu.pkg}/cores/${nucleo}_libretro_android.so")
-                    .putExtra("CONFIGFILE", "/storage/emulated/0/Android/data/${emu.pkg}/files/retroarch.cfg")
-                    .putExtra("IME", "com.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME")
-                    .putExtra("QUITFOCUS", "")
-            }
             else -> {
                 val v = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "*/*")
                 if (emu.clase != null) v.setClassName(emu.pkg, emu.clase) else v.setPackage(emu.pkg)

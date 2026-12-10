@@ -45,7 +45,25 @@ Al pulsar **Ajustes → Buscar juegos de emuladores otra vez**:
 
 ## Emuladores compatibles
 
-NetherSX2/AetherSX2 y Play! (PS2), DuckStation (PS1), PPSSPP, Dolphin, DraStic, melonDS, NooDS, Citra/Lime3DS, Eden/Yuzu y compatibles (Switch), Flycast/Redream, Xenolith (Xbox 360), emuladores de John Emulators y Pizza Boy, y **RetroArch** con sus núcleos para el resto.
+Un emulador por consola, sin intermediarios:
+
+| Consola | Emulador |
+|---|---|
+| PS2 | NetherSX2 / AetherSX2, Play! |
+| PS1 | DuckStation |
+| PSP | PPSSPP |
+| GameCube / Wii | Dolphin |
+| Nintendo DS | DraStic, melonDS, NooDS |
+| 3DS | Lime3DS, Citra |
+| Switch | Eden, Yuzu y compatibles |
+| Xbox 360 | Xenolith |
+| Dreamcast | Flycast, Redream |
+| NES / SNES / N64 | NES.emu, Snes9x EX+, Mupen64Plus FZ |
+| Game Boy / Color / Advance | GBC.emu, Pizza Boy GBA, John GBA |
+| Mega Drive, Master System, Game Gear, Mega CD | MD.emu |
+| Saturn / PC Engine / Atari 2600 / Arcade | Yaba Sanshiro 2, PCE.emu, 2600.emu, MAME4droid |
+
+Si falta el de una consola, el launcher te lleva a su página de Google Play o a su web oficial.
 
 ## Instalación
 
