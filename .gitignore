@@ -9,3 +9,6 @@ local.properties
 
 # Material de trabajo que no hace falta en el repositorio
 intro/
+
+# APK: se publica en Releases
+*.apk
