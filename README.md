@@ -50,6 +50,7 @@ NetherSX2/AetherSX2 y Play! (PS2), DuckStation (PS1), PPSSPP, Dolphin, DraStic, 
 ## Instalación
 
 1. Descarga el [APK](https://github.com/sidro0794-bit/lakra-launcher-android/releases/latest/download/lakra-launcher.apk) en tu Android (8.0 o superior) e instálalo (permite «instalar apps desconocidas» para tu navegador o gestor de archivos).
+   - Si **Play Protect** lo bloquea («Aplicación bloqueada»): pulsa **Más detalles → Instalar de todos modos**. Sale porque el APK no viene de Google Play y la app pide acceso a todos los archivos y a accesibilidad. Si no aparece esa opción, abre Play Store → tu perfil → **Play Protect** → ⚙ y desactiva «Analizar aplicaciones con Play Protect» mientras instalas.
 2. Ábrelo y concede el **permiso de acceso a todos los archivos**, para que pueda encontrar tus juegos.
 3. En **Ajustes → Elegir Lakra Launcher como pantalla de inicio**, márcalo como launcher predeterminado.
 4. Opcional: **Ajustes → Activar doble atrás en juegos (accesibilidad)** para salir de los juegos con doble «atrás».
