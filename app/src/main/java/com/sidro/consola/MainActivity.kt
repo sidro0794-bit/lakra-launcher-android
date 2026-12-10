@@ -260,11 +260,7 @@ class MainActivity : ComponentActivity() {
         dialogo().setTitle("Te falta un emulador de ${sis.nombre}")
             .setMessage("Tienes ${l.size} ${if (l.size == 1) "juego" else "juegos"} de ${sis.nombre} («${l.first().titulo}»…) pero ningún emulador que los abra.\n\nTe recomiendo ${sug.nombre}. Se abrirá su página de descarga.\n\n¿Quieres instalarlo?")
             .setPositiveButton("Instalar ${sug.nombre}") { _, _ ->
-                val intents = listOfNotNull(
-                    sug.pkg?.let { Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$it")) },
-                    Intent(Intent.ACTION_VIEW, Uri.parse(sug.web)),
-                )
-                for (i in intents) { try { startActivity(i); break } catch (_: Exception) {} }
+                Catalogo.abrirPagina(this, sug)
             }
             .setNegativeButton("Ahora no", null)
             .setOnDismissListener { pedirEmuladores(roms) }

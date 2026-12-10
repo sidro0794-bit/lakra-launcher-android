@@ -46,7 +46,17 @@ object Catalogo {
         "dc" to Sugerido("Flycast", "com.flycast.emulator", "https://flycast.github.io/"),
     )
 
-    fun sugerido(sistema: String): Sugerido = sugeridos[sistema] ?: retroarch
+    /** RetroArch es el principal si tiene núcleo para esa consola; si no, el emulador específico */
+    fun sugerido(sistema: String): Sugerido = if (nucleos.containsKey(sistema)) retroarch else sugeridos[sistema] ?: retroarch
+
+    /** Abre la página del emulador: Google Play si está allí y, si no, su web oficial */
+    fun abrirPagina(ctx: Context, s: Sugerido) {
+        val intents = listOfNotNull(
+            s.pkg?.let { Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$it")) },
+            Intent(Intent.ACTION_VIEW, Uri.parse(s.web)),
+        )
+        for (i in intents) { try { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); break } catch (_: Exception) {} }
+    }
 
     val emus: List<Emu> = listOf(
         Emu("org.ppsspp.ppsspp", "PPSSPP", setOf("psp"), "view", "org.ppsspp.ppsspp.PpssppActivity"),
@@ -133,7 +143,13 @@ object Lanzador {
         }
         val emu = elegido ?: Catalogo.paraSistema(ctx, sis.id).firstOrNull()
         if (emu == null) {
-            Toast.makeText(ctx, "No tienes ningún emulador instalado para ${sis.nombre}", Toast.LENGTH_LONG).show()
+            val sug = Catalogo.sugerido(sis.id)
+            android.app.AlertDialog.Builder(ctx, R.style.DialogoLakra)
+                .setTitle("Te falta un emulador de ${sis.nombre}")
+                .setMessage("Para jugar a «${item.titulo}» necesitas un emulador de ${sis.nombre}. Te recomiendo ${sug.nombre}.\n\n¿Quieres ir a su página de descarga?")
+                .setPositiveButton("Instalar ${sug.nombre}") { _, _ -> Catalogo.abrirPagina(ctx, sug) }
+                .setNegativeButton("Ahora no", null)
+                .show()
             return
         }
         val intentos = listOfNotNull(
