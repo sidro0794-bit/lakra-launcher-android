@@ -1,0 +1,11 @@
+# Compilación y herramientas
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+
+# Material de trabajo que no hace falta en el repositorio
+intro/
